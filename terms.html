@@ -76,13 +76,15 @@
     #terms_of_use ol.kakko > li {
       counter-increment: kakko-counter;
       position: relative;
-      padding-left: 2em;
+      padding-left: 3.2em;
     }
 
+    /* 2桁の番号（10）以降も本文と重ならない幅を確保 */
     #terms_of_use ol.kakko > li::before {
       content: "（" counter(kakko-counter) "）";
       position: absolute;
       left: 0;
+      white-space: nowrap;
     }
 
     #terms_of_use ol ol {
