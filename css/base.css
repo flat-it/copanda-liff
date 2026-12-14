@@ -360,3 +360,19 @@ input[type="radio"] {
 .hidden {
   display: none !important;
 }
+/* ================================
+   利用規約・個人情報の取扱いリンク（トップ画面）
+================================ */
+.policy-links {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #dcd7ca;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: 13px;
+}
+
+.policy-links a {
+  color: #6d6d6d;
+}
