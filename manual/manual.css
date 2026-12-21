@@ -1,0 +1,207 @@
+/* ================================
+   copanda オンラインマニュアル 共通スタイル
+================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f5efe0;
+  color: #222;
+  font-family: sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+a { color: #cd2653; }
+
+/* ヘッダー */
+.manual-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid #dcd7ca;
+}
+.manual-header .inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.manual-header .title {
+  font-weight: bold;
+  font-size: 15px;
+}
+.manual-header a {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+h1 {
+  font-size: 22px;
+  margin: 8px 0 4px;
+}
+.lead {
+  color: #555;
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+
+/* 目次 */
+.toc {
+  background: #fff;
+  border: 1px solid #dcd7ca;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 32px;
+}
+.toc p { margin: 0 0 4px; font-weight: bold; }
+.toc ol { margin: 0; padding-left: 1.4em; }
+.toc ol ol { padding-left: 1.2em; font-size: 14px; }
+.toc li { margin: 2px 0; }
+
+/* 章・節 */
+section.chapter {
+  scroll-margin-top: 60px;
+  margin-bottom: 48px;
+}
+h2 {
+  font-size: 20px;
+  border-left: 6px solid #cd2653;
+  padding: 2px 0 2px 10px;
+  margin: 0 0 16px;
+}
+h3 {
+  font-size: 17px;
+  border-bottom: 1px solid #dcd7ca;
+  padding-bottom: 4px;
+  margin: 32px 0 12px;
+  scroll-margin-top: 60px;
+}
+h4 {
+  font-size: 15px;
+  margin: 20px 0 8px;
+}
+p { margin: 0 0 12px; }
+ul, ol { padding-left: 1.4em; margin: 0 0 12px; }
+li { margin-bottom: 4px; }
+
+/* 表 */
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 0 16px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+  font-size: 14px;
+}
+th, td {
+  border: 1px solid #dcd7ca;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #efe6d2;
+  white-space: nowrap;
+}
+
+/* 手順 */
+ol.steps {
+  counter-reset: step;
+  list-style: none;
+  padding-left: 0;
+}
+ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.2em;
+  margin-bottom: 10px;
+}
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 1.6em;
+  height: 1.6em;
+  line-height: 1.6em;
+  border-radius: 50%;
+  background: #cd2653;
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* 注意・ポイント */
+.note, .warn, .tip {
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+  font-size: 15px;
+}
+.note { background: #fff; border: 1px solid #dcd7ca; }
+.warn { background: #fdecef; border: 1px solid #f0b8c5; }
+.tip  { background: #eef6ee; border: 1px solid #bcdcbc; }
+.note > :last-child, .warn > :last-child, .tip > :last-child { margin-bottom: 0; }
+.label {
+  display: inline-block;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+/* 画面上の文字（ボタン名など） */
+.ui {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid #c9c2b0;
+  border-radius: 4px;
+  padding: 0 6px;
+  font-size: 0.92em;
+  line-height: 1.6;
+}
+
+/* 記号（カレンダーの ○ △ ×） */
+.mark {
+  display: inline-block;
+  min-width: 2.4em;
+  text-align: center;
+  border-radius: 12px;
+  padding: 0 6px;
+  font-weight: bold;
+}
+.mark.off { background: #ededed; color: #000; }
+.mark.on  { background: #ce3058; color: #fff; }
+
+.back-to-toc {
+  display: inline-block;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.manual-footer {
+  border-top: 1px solid #dcd7ca;
+  padding: 20px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #6d6d6d;
+}
+.manual-footer a { margin: 0 8px; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 20px; }
+  h2 { font-size: 18px; }
+  table { font-size: 13px; }
+}

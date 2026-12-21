@@ -369,7 +369,8 @@ input[type="radio"] {
   border-top: 1px solid #dcd7ca;
   display: flex;
   justify-content: center;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
   font-size: 13px;
 }
 

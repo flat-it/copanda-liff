@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>先生向けマニュアル – copanda</title>
+  <link rel="stylesheet" href="./manual.css?v=1">
+</head>
+<body>
+
+<header class="manual-header">
+  <div class="inner">
+    <span class="title">copanda 先生向けマニュアル</span>
+    <a href="#toc">目次</a>
+  </div>
+</header>
+
+<main>
+  <h1>幼稚園連絡管理システム 操作マニュアル</h1>
+  <p class="lead">対象：先生（幼稚園連絡管理システムを使う職員）／ 2026年12月版</p>
+
+  <nav class="toc" id="toc">
+    <p>目次</p>
+    <ol>
+      <li><a href="#calendar">カレンダー画面</a>
+        <ol>
+          <li><a href="#calendar-view">画面の見方</a></li>
+          <li><a href="#calendar-types">種別ごとの意味（保護者アプリへの影響）</a></li>
+          <li><a href="#calendar-register">登録・取り消し</a></li>
+          <li><a href="#calendar-exclude">除外クラスの設定</a></li>
+          <li><a href="#calendar-deadline">保護者の連絡の締め切りとの関係</a></li>
+          <li><a href="#calendar-check">長期休み前のチェックリスト</a></li>
+        </ol>
+      </li>
+      <li><a href="#yoroku">指導要録画面</a>
+        <ol>
+          <li><a href="#yoroku-open">開き方と園児の選び方</a></li>
+          <li><a href="#yoroku-input">要録の入力と登録</a></li>
+          <li><a href="#yoroku-status">ステータスとコメント</a></li>
+          <li><a href="#yoroku-record">個人記録</a></li>
+          <li><a href="#yoroku-ai">AI要録案</a></li>
+          <li><a href="#yoroku-print">印刷</a></li>
+          <li><a href="#yoroku-faq">よくある質問</a></li>
+        </ol>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- ============================================================
+       カレンダー画面
+  ============================================================ -->
+  <section class="chapter" id="calendar">
+    <h2>1. カレンダー画面</h2>
+    <p>園の予定（保育日、預かり保育、給食、園バスなど）を日ごとに登録する画面です。ここでの登録内容が、<strong>保護者アプリで連絡できる日・締め切り・出席簿の保育日数</strong>に直接反映されます。</p>
+    <p>TOP画面の <span class="ui">カレンダー</span> ボタンから開きます。</p>
+
+    <h3 id="calendar-view">1-1. 画面の見方</h3>
+    <ul>
+      <li>上段：年度の月（4月〜翌年4月）。押すとその月に切り替わります。表示中の月は色が付きます。</li>
+      <li>見出し：左から <strong>保育日／預かり保育／給食／園バス／午前／長期／課外クラス</strong> の列です。</li>
+      <li>左端：日付（土曜は青、日曜は赤）。</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <tr><th>表示</th><th>意味</th><th>押すと</th></tr>
+        <tr>
+          <td><span class="mark off">○</span></td>
+          <td>未登録</td>
+          <td>その種別でその日を<strong>登録</strong>します</td>
+        </tr>
+        <tr>
+          <td><span class="mark on">×</span> ＋「除外設定」</td>
+          <td>登録済み・<strong>全クラスが対象</strong></td>
+          <td>赤いボタン：<strong>登録を取り消し</strong>ます<br>「除外設定」：除外クラスの設定を開きます</td>
+        </tr>
+        <tr>
+          <td><span class="mark on">△</span> ＋クラス名</td>
+          <td>登録済み・<strong>表示されたクラスは除外</strong>（対象外）</td>
+          <td>赤いボタン：<strong>登録を取り消し</strong>ます<br>クラス名：除外クラスの設定を開きます</td>
+        </tr>
+      </table>
+    </div>
+    <div class="warn">
+      <span class="label">注意</span>
+      <p>赤いボタン（<span class="mark on">×</span>・<span class="mark on">△</span>）は、押すと<strong>確認なしですぐに取り消されます</strong>（除外クラスの設定も消えます）。除外クラスを変えたいときは、赤いボタンではなく右側の「除外設定」またはクラス名を押してください。</p>
+    </div>
+
+    <h3 id="calendar-types">1-2. 種別ごとの意味（保護者アプリへの影響）</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>種別</th><th>登録すると</th></tr>
+        <tr><td>保育日</td><td>保護者が<strong>欠席・遅刻・早退</strong>を連絡できる日になります。<br>出席簿の<strong>保育日数（教育日数）</strong>に数えられます。<br>預かり保育・長期の締め切りの基準日になります（<a href="#calendar-deadline">1-5</a>）。</td></tr>
+        <tr><td>預かり保育</td><td>保護者が<strong>預かり保育</strong>を申し込める日になります。</td></tr>
+        <tr><td>給食</td><td>保護者アプリのカレンダーで<strong>黄色</strong>（給食あり）で表示されます。</td></tr>
+        <tr><td>園バス</td><td>保護者が<strong>バスキャンセル</strong>を連絡できる日になります。</td></tr>
+        <tr><td>午前</td><td>保護者アプリのカレンダーで<strong>緑色</strong>（午前保育）で表示されます。</td></tr>
+        <tr><td>長期</td><td>保護者が<strong>(長期休み)預かり保育</strong>を申し込める日になります。<br>預かり保育・長期の締め切りの基準日になります（<a href="#calendar-deadline">1-5</a>）。<br>出席簿の保育日数には<strong>数えられません</strong>。</td></tr>
+        <tr><td>課外クラス</td><td>保護者アプリのカレンダーで <strong>*</strong> が付き、預かり保育の「課外後」が選べるようになります（課外に参加している園児のみ）。</td></tr>
+      </table>
+    </div>
+    <div class="tip">
+      <span class="label">ポイント</span>
+      <p>除外したクラスの園児には、その日は「連絡できる日」として表示されません（給食・午前の色も付きません）。</p>
+    </div>
+
+    <h3 id="calendar-register">1-3. 登録・取り消し</h3>
+    <h4>登録する</h4>
+    <ol class="steps">
+      <li>上段で月を選びます。</li>
+      <li>登録したい日・種別の <span class="mark off">○</span> を押します。</li>
+      <li>「（種別）_（日付）を登録しました」と表示され、赤いボタンに変わります。</li>
+    </ol>
+    <div class="note">
+      <span class="label">自動で除外されるクラス</span>
+      <p><strong>保育日・預かり保育・給食・園バス</strong>を登録すると、その年度の<strong>未就園児クラス</strong>（体験クラス）が自動で除外されます。そのため、登録直後は <span class="mark on">△</span> と未就園児クラス名（例：コアラ）が表示されます。未就園児クラスも対象にしたい日は、<a href="#calendar-exclude">除外クラスの設定</a>でチェックを外してください。</p>
+      <p><strong>長期・午前・課外クラス</strong>は自動除外されず、<span class="mark on">×</span>（全クラス対象）で登録されます。</p>
+    </div>
+    <h4>取り消す</h4>
+    <ol class="steps">
+      <li>取り消したい日・種別の赤いボタン（<span class="mark on">×</span> または <span class="mark on">△</span>）を押します。</li>
+      <li>「（種別）_（日付）を削除しました」と表示され、<span class="mark off">○</span> に戻ります。</li>
+    </ol>
+    <div class="warn">
+      <p>取り消しは確認なしで実行されます。間違えて押した場合は、もう一度 <span class="mark off">○</span> を押して登録し直し、必要なら除外クラスも設定し直してください。</p>
+    </div>
+
+    <h3 id="calendar-exclude">1-4. 除外クラスの設定</h3>
+    <p>一部のクラスだけ対象外にしたい日（学年行事、未就園児クラスのみ休み など）に使います。</p>
+    <ol class="steps">
+      <li>登録済みの日の右側にある、下線付きの「除外設定」またはクラス名を押します。</li>
+      <li>「（種別）-（日付） の除外クラス」画面が開き、クラスの一覧が表示されます。</li>
+      <li><strong>除外するクラスにチェック</strong>を入れます（「除外クラスを設定しました。」と表示されます）。対象に戻すクラスはチェックを外します。</li>
+      <li><span class="ui">閉じる</span> を押します。</li>
+    </ol>
+    <div class="note">
+      <p>チェックの付け外しはその場で保存されます。<span class="ui">閉じる</span> は画面を閉じるだけです。</p>
+    </div>
+
+    <h3 id="calendar-deadline">1-5. 保護者の連絡の締め切りとの関係</h3>
+    <p>保護者アプリの締め切りは次のとおりです（新規・変更・キャンセル共通）。</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>連絡</th><th>締め切り</th></tr>
+        <tr><td>欠席・遅刻</td><td>当日 9:10（園バス利用児は当日 7:45）</td></tr>
+        <tr><td>早退</td><td>当日 9:10</td></tr>
+        <tr><td>バスキャンセル</td><td>当日 7:45</td></tr>
+        <tr><td>預かり保育・(長期休み)預かり保育</td><td><strong>その日より前で、「保育日」または「長期」が登録されている直近の日の 16:00</strong></td></tr>
+      </table>
+    </div>
+    <p>預かり保育・長期は「前日」ではなく「<strong>直前の保育日（または長期の日）</strong>」の16時です。保育日も長期も登録されていない日（土日、休園日、長期休み前の空白の日など）は飛ばして数えます。</p>
+    <div class="note">
+      <span class="label">例</span>
+      <p>12/18（金）が保育日、12/21（月）・12/22（火）が未登録、12/23（水）が長期の場合、<strong>12/23 の締め切りは 12/18 の 16:00</strong> です。</p>
+      <p>12/21・12/22 を「長期」で登録すると、12/22 の分は 12/21 16:00、12/23 の分は 12/22 16:00 が締め切りになります。</p>
+    </div>
+    <div class="warn">
+      <span class="label">注意</span>
+      <ul>
+        <li>締め切りの基準日は<strong>除外クラスに関係なく</strong>決まります（一部クラスだけ除外した保育日も基準日になります）。</li>
+        <li>締め切りを調整したいときに、休みの日を「<strong>保育日</strong>」で登録しないでください。<strong>出席簿の保育日数が増えてしまいます</strong>。長期休み中の日は「<strong>長期</strong>」で登録します。</li>
+        <li>保護者アプリでは日付が選べても、送信時に締め切りを過ぎていると「当日の締め切り時限を過ぎています。」と表示されることがあります。</li>
+      </ul>
+    </div>
+
+    <h3 id="calendar-check">1-6. 長期休み前のチェックリスト</h3>
+    <ul>
+      <li>長期休み中に預かり保育を行う日が、すべて「<strong>長期</strong>」で登録されているか（休み初日・最終日の漏れに注意）。</li>
+      <li>長期休みの日を「保育日」で登録していないか（出席簿に影響します）。</li>
+      <li>長期の日に、課外クラス・午前・給食の登録や除外クラスが意図どおりか。</li>
+      <li>休み明けの初日の締め切り（直前の長期の日、または休み前最後の保育日の16時）を保護者に案内しているか。</li>
+    </ul>
+    <a class="back-to-toc" href="#toc">▲ 目次へ戻る</a>
+  </section>
+
+  <!-- ============================================================
+       指導要録画面
+  ============================================================ -->
+  <section class="chapter" id="yoroku">
+    <h2>2. 指導要録画面</h2>
+    <p>幼稚園幼児指導要録の「個人の重点」「指導上参考となる事項」などの入力、日々の個人記録、AIによる文案作成（AI要録案）、印刷を行う画面です。</p>
+
+    <h3 id="yoroku-open">2-1. 開き方と園児の選び方</h3>
+    <ol class="steps">
+      <li>TOP画面の <span class="ui">指導要録</span> ボタンを押します。</li>
+      <li>画面左上で <strong>年度 → クラス → 園児</strong> の順に選びます。</li>
+      <li>学年タブ（<span class="ui">未満児</span> <span class="ui">1学年</span> <span class="ui">2学年</span> <span class="ui">3学年</span>）で入力する学年を選びます。園児を選ぶと、そのクラスの学年のタブが自動で選ばれます（タブの上の <strong>*</strong> が現在の学年です）。</li>
+    </ol>
+    <div class="note">
+      <ul>
+        <li><strong>過去の年度</strong>を選ぶと閲覧のみになり、登録・更新・AI要録案は押せません。</li>
+        <li>右上の一覧アイコンを押すと、クラスの園児と選択中の学年のステータス（未作成／作成中 など）が一覧で表示されます。<span class="ui">選択</span> で開けるのは<strong>要録が作成済みの園児だけ</strong>です。新しく作るときは園児のドロップダウンから選んでください。</li>
+      </ul>
+    </div>
+
+    <h3 id="yoroku-input">2-2. 要録の入力と登録</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>項目</th><th>内容</th></tr>
+        <tr><td>学年の重点</td><td>年度情報に登録された内容が表示されます（ここでは変更できません）。</td></tr>
+        <tr><td>個人の重点</td><td>園児ごとの重点を入力します（1000字まで）。</td></tr>
+        <tr><td>指導上参考となる事項</td><td>横に「○文字 / 700文字」と文字数が表示されます。<strong>700字を目安</strong>に入力してください。</td></tr>
+        <tr><td>備考</td><td>1000字まで。</td></tr>
+        <tr><td>教育日数・出席日数</td><td>空欄のときは自動で計算した値が入ります（下記）。必要に応じて修正できます。</td></tr>
+      </table>
+    </div>
+    <ol class="steps">
+      <li>各項目を入力します。</li>
+      <li><span class="ui">登録</span> を押します。「指導要録を登録しました。」と表示されれば保存完了です。</li>
+    </ol>
+    <div class="warn">
+      <span class="label">注意</span>
+      <p><span class="ui">登録</span> を押すまで保存されません。園児や学年を切り替える前に必ず登録してください。自動で入った教育日数・出席日数も、登録して初めて保存されます。</p>
+    </div>
+    <div class="note">
+      <span class="label">教育日数・出席日数の自動計算</span>
+      <ul>
+        <li>教育日数：期間内のカレンダーの「保育日」の数から、そのクラスが除外された日を引いた数</li>
+        <li>出席日数：教育日数から、保護者アプリ等で登録された「欠席」の件数を引いた数</li>
+        <li>期間：4/1（入園日・転入日が後ならその日）から、翌年3/31（修了日・転退日が前ならその前日）まで</li>
+      </ul>
+      <p>カレンダーの保育日の登録が正しいことが前提です（<a href="#calendar-types">1-2</a>）。</p>
+    </div>
+
+    <h3 id="yoroku-status">2-3. ステータスとコメント</h3>
+    <p>右上のステータス（<strong>作成中／承認願い／訂正あり／承認済み</strong>）とコメント欄で、担任・主任・園長の間のやり取りを行います。</p>
+    <ol class="steps">
+      <li>ステータスを選び、必要ならコメントを入力します。</li>
+      <li><span class="ui">更新</span> を押します（「ステータス・コメントを更新しました。」と表示されます）。</li>
+    </ol>
+    <div class="note">
+      <ul>
+        <li>ステータスとコメントは、要録を一度 <span class="ui">登録</span> した後でないと変更できません。</li>
+        <li>「承認済み」にしても入力欄はロックされません。承認後の修正は園内のルールに従ってください。</li>
+      </ul>
+    </div>
+
+    <h3 id="yoroku-record">2-4. 個人記録</h3>
+    <p>画面右側で、日々の様子を記録します。記録は<a href="#yoroku-ai">AI要録案</a>の材料になります。</p>
+    <ol class="steps">
+      <li>「タイトル」（必須）、日付、「内容」（2000字まで）を入力します。</li>
+      <li><span class="ui">登録</span> を押します（「個人記録を登録しました。」と表示されます）。</li>
+      <li>直すときは一覧の <span class="ui">修正</span> を押し、内容を直して <span class="ui">登録</span>。消すときは <span class="ui">削除</span> → <span class="ui">削除する</span>。</li>
+    </ol>
+    <div class="warn">
+      <span class="label">記録を書くときのルール</span>
+      <ul>
+        <li><strong>日付を必ず入れてください。</strong>日付のない記録はAI要録案に使われません。</li>
+        <li><strong>個人名はできるだけ書かないでください</strong>（「友だち」「保護者」「担任」などと書く）。AIに送る前に名前を自動で置き換えますが、置き換えられない書き方があります（<a href="#yoroku-ai-replace">2-5 の置き換えルール</a>）。</li>
+      </ul>
+    </div>
+
+    <h3 id="yoroku-ai">2-5. AI要録案</h3>
+    <p>個人の重点と個人記録をもとに、「指導上参考となる事項」の<strong>下書き</strong>（300〜700字）をAIが作成します。作成された文案は自動では保存されません。先生が確認・修正して使います。</p>
+    <h4>使い方</h4>
+    <ol class="steps">
+      <li>園児と学年を選び、「個人の重点」を入力します（未登録でも入力中の内容が使われます）。</li>
+      <li><span class="ui">AI要録案</span> を押します。</li>
+      <li>送信内容の確認画面が開きます。
+        <ul>
+          <li>上の欄に、AIに送る内容（学年、学年の重点、個人の重点、その学年の年度の個人記録）が表示されます。</li>
+          <li>下に「「友だち」に置き換えた語」が一覧表示されます。</li>
+          <li><strong>名前が残っていないか確認</strong>し、残っていれば欄の中で直接書き換えます。ここで直しても、保存済みの個人記録は変わりません。</li>
+        </ul>
+      </li>
+      <li><span class="ui">送信</span> を押します（ボタンが「作成中…」になります）。やめるときは <span class="ui">やめる</span>。</li>
+      <li>入力欄の位置に文案が表示されます。<span class="ui">コピー</span> を押し、<span class="ui">閉じる</span> で文案を閉じます。</li>
+      <li>「指導上参考となる事項」に貼り付けて、内容を確認・調整し、<span class="ui">登録</span> を押します。</li>
+    </ol>
+    <div class="warn">
+      <ul>
+        <li><span class="ui">閉じる</span> を押すと文案は消え、再表示できません。必要なら先に <span class="ui">コピー</span> してください。</li>
+        <li>AIの文案は事実と異なる内容や不自然な表現を含むことがあります。<strong>必ず内容を確認し、先生の責任で仕上げてください。</strong></li>
+        <li>「要録案の作成に失敗しました。時間をおいて再度お試しください。」と出た場合は、少し待ってからもう一度押してください。</li>
+      </ul>
+    </div>
+
+    <h4 id="yoroku-ai-replace">名前の置き換えルール</h4>
+    <div class="table-wrap">
+      <table>
+        <tr><th>対象</th><th>置き換え後</th></tr>
+        <tr><td>本児の氏名・姓・名・ふりがな（2文字以上）</td><td>本児</td></tr>
+        <tr><td>在園児の氏名、名、「名＋くん／ちゃん／君」（ふりがなも含む）</td><td>友だち</td></tr>
+        <tr><td>名簿にない「ひらがな・カタカナ2〜4文字＋くん／ちゃん」</td><td>友だち</td></tr>
+      </table>
+    </div>
+    <div class="warn">
+      <span class="label">自動で置き換えられないもの（確認画面で直してください）</span>
+      <ul>
+        <li>保護者・先生・きょうだいの名前（ただし本児と<strong>同じ姓</strong>は「本児」に置き換わります）</li>
+        <li>名簿にない名前で、「くん／ちゃん」が付いていないもの、漢字の名前＋くん／ちゃん、「〇〇君」</li>
+        <li>1文字の名前やあだ名</li>
+      </ul>
+      <p>また、置き換えの際に直前のひらがなが一緒に置き換わることがあります（例：「<strong>は</strong>たろうくんと」→「友だちと」）。確認画面で文章が不自然になっていないかも見てください。</p>
+    </div>
+    <div class="note">
+      <span class="label">データの取扱い</span>
+      <p>AIには、学年・重点・個人記録の内容のみを送り、氏名などの登録情報は送りません。処理は園が契約するMicrosoftのサービス（Azure OpenAI Service、日本国内リージョン）で行われ、送信内容がAIの学習に使われることはありません。詳しくは<a href="../privacy.html">個人情報の取扱い</a>の「4. AIサービスの利用」をご覧ください。</p>
+    </div>
+
+    <h3 id="yoroku-print">2-6. 印刷</h3>
+    <ol class="steps">
+      <li>要録を <span class="ui">登録</span> した後、画面上部のPDFアイコンを押します（未登録の園児では押せません）。</li>
+      <li>上部の <span class="ui">学籍に関する記録</span> <span class="ui">指導に関する記録</span> <span class="ui">最終学年の指導に関する記録</span> で様式を切り替えます。</li>
+      <li><span class="ui">印刷</span> を押します。戻るときは右上の×を押します。</li>
+    </ol>
+    <div class="note">
+      <p>印刷されるのは<strong>登録済みの内容</strong>です。入力中で未登録の内容は印刷されません。</p>
+    </div>
+
+    <h3 id="yoroku-faq">2-7. よくある質問</h3>
+    <h4>Q. 登録ボタンが押せない</h4>
+    <p>過去の年度を選んでいないか確認してください。登録・更新・AI要録案は当年度のみ操作できます。</p>
+    <h4>Q. ステータスが変えられない</h4>
+    <p>要録を一度も登録していないと変更できません。先に <span class="ui">登録</span> を押してください。</p>
+    <h4>Q. AI要録案に個人記録が反映されていない</h4>
+    <p>個人記録に日付が入っているか、日付がその学年の年度（4/1〜翌3/31）に入っているかを確認してください。</p>
+    <h4>Q. 教育日数・出席日数がおかしい</h4>
+    <p>カレンダーの保育日・除外クラスの登録、欠席連絡の登録を確認してください。値は直接修正して登録することもできます。</p>
+    <a class="back-to-toc" href="#toc">▲ 目次へ戻る</a>
+  </section>
+</main>
+
+<footer class="manual-footer">
+  copanda 幼稚園連絡管理システム
+</footer>
+
+</body>
+</html>
